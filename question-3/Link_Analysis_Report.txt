@@ -1,0 +1,18 @@
+========================================================================
+                       FILE SYSTEM LINK ANALYSIS
+========================================================================
+1. File Inode Footprints:
+   - Source File Inode: 1221252 (original_file.txt)
+   - Hard Link Inode:   1221265 (hard_link.txt)
+   - Symlink Inode:     1221261 (sym_link.txt)
+
+2. Operational Behavior Summary:
+   - Hard links point to the exact same data inode on the storage device.
+   - Symbolic links point to the file name path rather than the data blocks.
+
+3. Post-Deletion Integrity Assessment:
+   - Removing 'original_file.txt' did not impact 'hard_link.txt', which still
+     safely returns "Hello Linux" when read.
+   - Reading 'sym_link.txt' failed with a "No such file or directory" error, 
+     as its target path was broken.
+========================================================================

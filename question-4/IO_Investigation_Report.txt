@@ -1,0 +1,20 @@
+========================================================================
+                      FILE ACCESS & I/O REPORT
+========================================================================
+1. Active Process Target File Tracking:
+   - Core System Daemons (systemd PID 1033) successfully manage core 
+     functional sockets, pipes, and kernel access nodes.
+
+2. Shell Allocation Streams (/proc/self/fd):
+   - File Descriptor 0 -> Standard Input Stream  (/dev/pts/1)
+   - File Descriptor 1 -> Standard Output Stream (/dev/pts/1)
+   - File Descriptor 2 -> Standard Error Stream  (/dev/pts/1)
+
+3. Redirection Assessment:
+   - Executing an invalid command generated an error channel string 
+     safely captured inside 'error_out.txt' via the '2>' channel.
+
+4. Kernel Environmental Performance Threshold limits:
+   - Open File Handles Limit (-n): 1024 concurrent files allowed
+   - Max Process Capacities (-u):  23075 threads allocated
+========================================================================

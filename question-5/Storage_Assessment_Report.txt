@@ -1,0 +1,23 @@
+========================================================================
+                    STORAGE ASSESSMENT HEALTH REPORT
+========================================================================
+1. Available Hardware Partition Blocks (lsblk):
+   - sda:   40.8G Disk storage space block
+   - sda1:  38.6G System primary root directory block ( Mounted on '/' )
+   - sda5:  2.1G  System memory exchange block ( Swap space )
+
+2. Mounted File System Volumes (df -h):
+   - Total Core Space Capacity: 38G
+   - Space Volume Consumed:     15G ( 41% Allocation footprint Used )
+   - Available System Space:    22G remaining
+
+3. File System Inode Tracking Map Metrics (df -i):
+   - Primary Device Node Volume: 2,534,560 total system entries available
+   - Allocation Nodes Occupied:  479,258 ( 19% Index space utilization )
+   - Available Entry Indices:    2,055,302 open allocations remaining
+
+4. Storage Health Observations & Optimization Recommendations:
+   - The primary storage volume is healthy with 59% available disk space.
+   - Recommend setting up logrotate or cleaning out system cache directories
+     periodically to keep inode usage around its current safe 19% level.
+========================================================================

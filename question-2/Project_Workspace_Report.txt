@@ -1,0 +1,23 @@
+========================================================================
+                     PROJECT WORKSPACE SECURITY REPORT
+========================================================================
+1. Base Workspace Directory Structure:
+   project_workspace/
+   ├── code/
+   └── docs/
+       └── design.txt
+
+2. Default Configuration Environment:
+   System Umask Value: 0002
+
+3. Permissions and Ownership Metadata:
+   - Base Workspace folder: drwxrwxr-x (Owner: ayushi, Group: ayushi)
+   - Docs Subdirectory:     drwxrwxr-x (Owner: ayushi, Group: ayushi)
+   - Code Subdirectory:     drwx------ (Isolated to Owner only via chmod 700)
+   - File 'design.txt':     -rw-rw-r-- (Explicitly assigned via chown)
+
+4. Security Defense Assessment:
+   By stripping group and global permissions (`chmod 700`) from the 'code'
+   directory, code changes and assets are protected from unauthorized 
+   access by other unprivileged system accounts.
+========================================================================
